@@ -9,6 +9,7 @@ import { supabase } from '../lib/supabase';
 import Image from 'next/image';
 import { HOMEPAGE_RESTAURANT_SELECT, Restaurant } from './types';
 import { getCookie } from '../lib/cookies';
+import { PRICE_NOTE_LONG } from '../lib/priceNote';
 import { SIGNUP_MODAL_DELAY_MS, SIGNUP_MODAL_COOKIE } from '../lib/signupModal';
 
 // Lazy-loaded: the modal is never needed for LCP (it's intentionally delayed
@@ -256,6 +257,7 @@ export default function HomeClient({ initialRestaurants }: { initialRestaurants:
             <input type="range" min="20" max="100" value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))} className="w-16" />
           </div>
         </div>
+        <p className="text-xs text-gray-400 mt-2 text-center">{PRICE_NOTE_LONG}</p>
       </section>
 
       <MapComponent onPanReady={(fn) => { mapPanRef.current = fn; setMapReady(true); }} activeIds={filtered.map(r => r.id)} onBoundsChange={setMapBounds} restaurants={restaurants} />

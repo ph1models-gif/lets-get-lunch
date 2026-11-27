@@ -6,6 +6,7 @@ import AccountMenu from '../../components/AccountMenu';
 import PasswordInput from '../../components/PasswordInput';
 import FormError from '../../components/FormError';
 import { validatePassword, PASSWORD_RULES } from '../../../lib/password';
+import { PRICE_NOTE_SHORT, PRICE_NOTE_LONG } from '../../../lib/priceNote';
 
 interface Restaurant {
   id: string;
@@ -374,7 +375,7 @@ export default function RestaurantClient() {
           </div>
           <div className="text-right">
             <span className="text-3xl font-bold text-[#4A9FD5]">${deal?.price}</span>
-            <p className="text-xs text-gray-400">per person</p>
+            <p className="text-xs text-gray-400">per person {PRICE_NOTE_SHORT}</p>
           </div>
         </div>
 
@@ -473,6 +474,9 @@ export default function RestaurantClient() {
                 </div>
                 <p className="text-sm text-gray-700 mb-2"><strong>No reservation needed</strong> — just walk in during lunch hours and show this code to your server or at the host stand.</p>
                 <p className="text-sm text-gray-600 mb-1">{deal?.special}</p>
+                {(deal?.price || deal?.price === 0) && (
+                  <p className="text-sm text-gray-600 mb-1">${deal.price} per person · {PRICE_NOTE_LONG}</p>
+                )}
                 <p className="text-sm text-gray-600 mb-1">🕐 {r.hours}</p>
                 <p className="text-sm text-gray-600 mb-5">📍 {r.address}</p>
                 <button onClick={() => { setShowClaimModal(false); setClaimCode(''); }}
@@ -502,7 +506,7 @@ export default function RestaurantClient() {
               {step === 'book' && (
                 <>
                   <h2 className="text-xl font-bold text-gray-900 mb-1">Get this lunch</h2>
-                  <p className="text-sm text-gray-500 mb-6">{r.name} · ${deal?.price} per person</p>
+                  <p className="text-sm text-gray-500 mb-6">{r.name} · ${deal?.price} per person {PRICE_NOTE_SHORT}</p>
 
                   {authError && <p className="text-red-500 text-sm bg-red-50 px-4 py-3 rounded-xl mb-4">{authError}</p>}
 

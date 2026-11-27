@@ -23,7 +23,7 @@ export default function TermsPage() {
           </div>
           <div>
             <h2 className="text-lg font-semibold text-gray-900 mb-2">Listing accuracy</h2>
-            <p>We work to keep listings accurate, but specials, hours, and prices may change without notice and are controlled by the restaurants. We are not responsible for restaurant-side changes or for any difference between a listing and your actual experience.</p>
+            <p>We work to keep listings accurate, but specials, hours, and prices may change without notice and are controlled by the restaurants. We are not responsible for restaurant-side changes or for any difference between a listing and your actual experience. Listed prices do not include tax or gratuity.</p>
           </div>
           <div>
             <h2 className="text-lg font-semibold text-gray-900 mb-2">Acceptable use</h2>
