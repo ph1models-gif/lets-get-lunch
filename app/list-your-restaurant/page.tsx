@@ -257,7 +257,7 @@ export default function ListYourRestaurant() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className={labelClass}>Price (must be under $35) *</label>
+                  <label className={labelClass}>Price *</label>
                   <input name="price" required value={form.price} onChange={handleChange} placeholder="e.g. $29" className={inputClass} />
                 </div>
                 <div>
